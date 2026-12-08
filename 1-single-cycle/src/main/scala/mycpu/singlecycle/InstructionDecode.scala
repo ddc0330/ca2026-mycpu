@@ -81,9 +81,13 @@ class InstructionDecode extends Module {
   // ("Zifencei") says which fields of the word make it a FENCE.I and what to do with the others.
   // `is_kind(k)`: the word is an instruction of kind `k`. Mind what the table's fields hold for a
   // word that it does not cover (bootcamp 5.3; handout §T1.6).
-  val is_fence_i = ?
-  d.legal := ?
-  def is_kind(k: Kind.Type): Bool = ?
+
+  // FENCE.I: opcode MISC-MEM (0001111), funct3 001. The other fields are reserved and ignored.
+  val is_fence_i = io.inst(6, 0) === "b0001111".U && io.inst(14, 12) === "b001".U
+  // Legal if the decode table knows the word, or if it is FENCE.I (which the table does not cover).
+  d.legal := ctrl.legal || is_fence_i
+  // Check ctrl.kind only on a table hit: for any other word, kind holds a meaningless value.
+  def is_kind(k: Kind.Type): Bool = ctrl.legal && ctrl.kind === k
 
   d.load   := is_kind(Kind.Load)
   d.store  := is_kind(Kind.Store)
