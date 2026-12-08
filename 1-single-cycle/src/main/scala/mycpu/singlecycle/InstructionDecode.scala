@@ -98,5 +98,6 @@ class InstructionDecode extends Module {
   d.ebreak := is_kind(Kind.Ebreak)
 
   d.rd_write  := is_kind(Kind.Alu) || d.load || d.jal || d.jalr
-  d.rd_source := Mux(d.load, RdSource.Load, Mux(d.jal, RdSource.Link, RdSource.Alu))
+  // JAL and JALR both write the link address (pc + 4) to rd.
+  d.rd_source := Mux(d.load, RdSource.Load, Mux(d.jal || d.jalr, RdSource.Link, RdSource.Alu))
 }
