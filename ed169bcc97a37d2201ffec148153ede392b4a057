@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "N26150914",
+ "email": "wangalan1234@gmail.com",
+ "head": "ed169bcc97a37d2201ffec148153ede392b4a057",
+ "base": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "0409d6c5ae630fd58a0e89025b24a4ef88e0b530011452c1374eacf8293ba61f",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 72,
+   "exercise": "1.5",
+   "quote": "    0.U -> false.B,          // byte: every address is aligned",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For lb x5, 1(x6) with x6 = 0x80000000, size = 0 and offset = 1, so this\nentry yields 0, io.misaligned stays low and the load proceeds normally. Were\nit true, every ordinary lb, lbu and sb would halt the core with\nHaltCause.Misaligned. For example, a hello world that reads its string with\nlbu would stop at the very first character."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 208,
+   "exercise": "1.10",
+   "quote": "      r.mem.bits.write := d.store",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For sw x5, 0(x6), decode sets d.store = 1 and memory.io.access = 1, so the\nrecord marks this access as a memory update (1); for lw it gives 0. If the\ndirection were mixed up, the CPU itself still runs correctly, but\nco-simulation compares r.mem field by field. The first sw or sb, for example\nhello world sending a character to the UART, shows up as a read, and the run\nis reported as a mismatch at that instruction."
+  }
+ ],
+ "answered_at": "2026-12-09T21:46:17+0800"
+}
