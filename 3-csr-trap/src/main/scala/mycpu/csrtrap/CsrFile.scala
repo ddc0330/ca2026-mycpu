@@ -279,7 +279,7 @@ class CsrFile(mtvecReset: Long = 0x80000000L) extends Module {
   // "CSR Address Mapping Conventions"). A CSR whose fields are hardwired or WARL is not
   // read-only in this sense: writing it is legal (handout §T3.1).
 
-    // csrrw[i] always writes; csrrs[i]/csrrc[i] write only if the rs1 field (or uimm) is nonzero
+  // csrrw[i] always writes; csrrs[i]/csrrc[i] write only if the rs1 field (or uimm) is nonzero
   writes := cmd.op === CsrOp.Rw || cmd.rs1 =/= 0.U
   // addr[11:10] == 0b11 marks a read-only CSR (Priv spec §2.1)
   val read_only = addr(11, 10) === 3.U
@@ -361,7 +361,10 @@ class CsrFile(mtvecReset: Long = 0x80000000L) extends Module {
   // saved and leaves the saved copy in the state the specification gives it. `MPP` is hardwired
   // in an M-mode-only hart and needs nothing (Privileged spec §3.1.6.1, "Privilege and Global
   // Interrupt-Enable Stack in mstatus register", and §3.3.2, "Trap-Return Instructions").
-  ?
+  when(mret_taken) {
+    mstatus_mie  := mstatus_mpie // restore the interrupt enable saved at trap entry
+    mstatus_mpie := true.B       // MPIE is set to 1 after mret (Priv spec §3.3.2)
+  }
 
   // [CA26: Exercise 3.4] Where a trap goes
   // Contract: `io.trap.handler_pc` is the address of the handler by `mtvec` (`mtvec_base` is
@@ -388,7 +391,14 @@ class CsrFile(mtvecReset: Long = 0x80000000L) extends Module {
   // high, and what `mtval` gets). Nothing else writes these registers in such a cycle: a CSR
   // write and an `mret` are canceled above (Privileged spec §3.1.6.1 for `mstatus`, §3.1.14
   // `mepc`, §3.1.15 `mcause` and its Interrupt bit, §3.1.16 `mtval`; handout §T3.2).
-  ?
+  when(trap_taken) {
+    mepc             := io.trap.epc                                             // where the trap happened
+    mcause_interrupt := io.trap.interrupt                                       // bit 31: interrupt or exception
+    mcause_code      := Mux(io.trap.interrupt, irq_cause.pad(5), io.trap.cause) // the cause code
+    mtval            := Mux(io.trap.interrupt, 0.U, io.trap.tval)               // 0 for an interrupt
+    mstatus_mpie     := mstatus_mie                                             // save the interrupt enable
+    mstatus_mie      := false.B                                                 // disable interrupts in the handler
+  }
 }
 
 object CsrFile {
