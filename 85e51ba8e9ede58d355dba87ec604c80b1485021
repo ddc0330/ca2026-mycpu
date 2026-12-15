@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26150914",
+ "email": "wangalan1234@gmail.com",
+ "head": "85e51ba8e9ede58d355dba87ec604c80b1485021",
+ "base": "ed169bcc97a37d2201ffec148153ede392b4a057",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "a3f5bf2652a4bd97e8af093e023e084209497823d1c08e8d1811dfe41aec58c5",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+   "line": 182,
+   "exercise": "2.1",
+   "quote": "      Kind.Ebreak -> alu.copy(ebreak = true)                      // halts the core (HaltCause.Ebreak), no rd",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This row sets EBREAK's controls: the alu defaults plus ebreak = true, so no rd write, no memory access, no branch. decoded.ebreak matters only in the cycle EBREAK is at the PC with valid high; the halt logic reads it, records HaltCause.Ebreak, and the core stops at the next clock edge."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 163,
+   "exercise": "2.4",
+   "quote": "    divisor       := Mux(divisor_negative, 0.U - divisor, divisor)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "0.U - divisor wraps modulo 2^32, giving the unsigned magnitude even for -2^31 (0x80000000). ~divisor would be off by one, and SInt abs overflows at -2^31. is_signed keeps DIVU/REMU from negating large positive values. divisor_negative and negate_result read the old divisor in Setup, so the sign is captured before the edge."
+  }
+ ],
+ "answered_at": "2026-12-15T19:57:27+0800"
+}
