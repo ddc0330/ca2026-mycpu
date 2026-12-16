@@ -84,7 +84,24 @@ class Fetch(resetPc: Long, depth: Int) extends Module {
   // response port, and after a redirect exactly the responses of the requests accepted up to and
   // including that cycle are dropped, whenever they arrive. Responses come in the order of the
   // requests (handout §T4.6; bootcamp 2.6 for `Decoupled`).
-  ?
+  req.valid := io.active && (outstanding +& queue.io.count) < depth.U // room for one more; registers only
+  in_flight := outstanding + req.fire.asUInt - resp.valid.asUInt      // accepted, response not yet come
+  keep      := resp.valid && dropping === 0.U && !flush               // new-path response, not on a redirect
+
+  outstanding := in_flight // update the in-flight count
+  when(flush) {
+    dropping := in_flight // every request still in flight is old path
+  }.elsewhen(resp.valid && dropping =/= 0.U) {
+    dropping := dropping - 1.U // an old-path response arrived: discard it
+  }
+
+  when(flush) {
+    pc          := io.redirect.bits // next request: the new target
+    expected_pc := io.redirect.bits // next kept response: the new target
+  }.otherwise {
+    when(req.fire) { pc := pc + 4.U } // request accepted: ask for the next word
+    when(keep) { expected_pc := expected_pc + 4.U } // word kept: expect the next one
+  }
 
   queue.io.enq.valid      := keep
   queue.io.enq.bits.pc    := expected_pc
