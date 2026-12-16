@@ -383,7 +383,10 @@ class CPU(
   // that waits), and with which `mip`. A WFI that is reached with an interrupt due is preceded by
   // it; one that waits retires when it wakes, and the interrupt is taken after it (the WFI rules
   // of 3-csr-trap/README.md, "Interrupts and WFI"; Privileged spec §3.3.3; handout §T4.4).
-  ?
+
+  take_interrupt := csr.io.irq.valid && !mem_waiting           // take it unless MEM inst already committed to finish
+  mem_waiting    := mem.valid && !take_interrupt && !completes // MEM inst decided "no interrupt" and stays next cycle
+  when(!mem_waiting) { mem_mip := csr.io.mip } // latch mip at the decision; hold while waiting
 
   // [CA26: Exercise 4.5] The commit stage: trap or commit
   // Contract: drive `completes`, `trap`, `commit` and `mem_free` (see their comments where they
