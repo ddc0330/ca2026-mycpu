@@ -200,7 +200,17 @@ class CPU(
   // of this class: whether the WFI at the pc has already waited, and the `mip` its record shows.
   // `csr.io.irq.wake` says that an enabled interrupt is pending (`InterruptRequest`; Privileged
   // spec §3.3.3, "Wait for Interrupt"; handout §T3.3).
-  ?
+
+  // nothing left to wait for: the divider is done, the device has answered, and a WFI may stop waiting
+  val divider_done = !decode.io.m.div || execute.io.done
+  val memory_done  = memory.io.done // name assumed: MemoryAccess's "access finished" signal from T1/T2
+  val wfi_done     = !sys.wfi || csr.io.irq.wake
+  completes := fetched && divider_done && memory_done && wfi_done
+
+  // the WFI at the pc keeps waiting into the next cycle
+  wfi_waiting := fetched && sys.wfi && !completes && !trap
+  // remember mip in the cycle the WFI is reached; hold it while it waits
+  when(!wfi_waiting)(wfi_mip := csr.io.mip)
 
   // [CA26: Exercise 3.7] Traps and commit: what an instruction that traps leaves undone
   // Contract: `trap` and `commit` as their comments above say, and `memory.io.enable`, the data
