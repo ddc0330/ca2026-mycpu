@@ -310,7 +310,21 @@ object CPU {
     // exception priority"); T3-02 fixes the order of the two memory causes. `c` has what the
     // stages found, with the target of a jump or branch and the address of an access
     // (`ExceptionCauses`; handout §T3.2).
-    ?
+    // any cause raises an exception
+    exception.valid := c.fetch_fault || c.illegal || c.ecall || c.ebreak ||
+      c.target_misaligned || c.misaligned || c.fault
+    // the first true cause wins, in the order of Priv spec §3.1.15
+    exception.bits := PriorityMux(
+      Seq(
+        c.fetch_fault       -> RaisedException(1.U, c.pc),                      // instruction access fault
+        c.illegal           -> RaisedException(2.U, c.inst),                    // illegal instruction
+        c.ecall             -> RaisedException(11.U, 0.U),                      // ecall from M-mode
+        c.ebreak            -> RaisedException(3.U, c.pc),                      // breakpoint
+        c.target_misaligned -> RaisedException(0.U, c.target),                  // instruction address misaligned
+        c.misaligned        -> RaisedException(Mux(c.store, 6.U, 4.U), c.addr), // store/load address misaligned
+        true.B              -> RaisedException(Mux(c.store, 7.U, 5.U), c.addr)  // store/load access fault
+      )
+    )
     exception
   }
 }
