@@ -74,5 +74,13 @@ class HazardUnit(variant: Variant) extends RawModule {
   // ahead of the consumer, the producer in MEM two. It must not stall for an operand that the
   // variant can forward in time, since the stall counts of `HazardSpec` are exact. `reads(p)` says
   // that the instruction depends on producer `p` (bootcamp 5.7, `Forward`; handout §T4.2).
-  ?
+  forward := (reads(io.ex) && io.ex.late) || // EX producer's value only appears in MEM
+    (reads(io.mem) && io.mem.late && io.mem.waits) // late value still stuck in MEM next cycle
+  val early_wait = reads(io.ex) || // ID needs it now, EX result not ready
+    (reads(io.mem) && io.mem.late) // late value reaches MEM/WB only next cycle
+  io.stall := io.id.valid && { // no instruction in ID, no stall
+    if (variant == Variant.Stall) reads(io.ex) || reads(io.mem) // no forwarding: wait until producer is in WB
+    else if (variant == Variant.EarlyBranch) forward || (io.id.early && early_wait) // Forward rule + branch/jalr in ID
+    else forward // Forward variant
+  }
 }
