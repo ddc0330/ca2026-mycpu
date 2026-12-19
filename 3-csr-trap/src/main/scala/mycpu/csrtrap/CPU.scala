@@ -203,7 +203,7 @@ class CPU(
 
   // nothing left to wait for: the divider is done, the device has answered, and a WFI may stop waiting
   val divider_done = !decode.io.m.div || execute.io.done
-  val memory_done  = memory.io.done // name assumed: MemoryAccess's "access finished" signal from T1/T2
+  val memory_done  = memory.io.done // no data access, or its answer has arrived
   val wfi_done     = !sys.wfi || csr.io.irq.wake
   completes := fetched && divider_done && memory_done && wfi_done
 
