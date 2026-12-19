@@ -84,7 +84,14 @@ class Axi4LiteDecoder(regions: Seq[Region], mutant: Option[String] = None) exten
   // no region (`ar_none`, remembered in `r_none`) is taken at once, reaches no slave, and is
   // answered here, a cycle later at the earliest, with data 0 and the response `unmapped_resp`
   // (AMBA AXI4-Lite spec §A3.4.4; bootcamp 2.3 for `Mux1H`; handout §T5.3).
-  ?
+  io.master.ar.ready := ar_open && (ar_none || Mux1H(ar_hit, io.slaves.map(_.ar.ready))) // unmapped: taken at once
+  io.master.r.valid  := r_active && (r_none || Mux1H(r_sel, io.slaves.map(_.r.valid)))   // R of the selected slave
+  io.master.r.bits   := Mux1H(r_sel, io.slaves.map(_.r.bits))                            // payload of that slave
+  // the read went to no slave: data 0, DECERR (OKAY for the mutant)
+  when(r_none) {
+    io.master.r.bits.data := 0.U
+    io.master.r.bits.resp := unmapped_resp
+  }
 
   // ---- writes: the current write lasts from its first AW or W transfer to its B transfer
   val aw_sent = RegInit(false.B)               // its AW was taken
@@ -118,7 +125,11 @@ class Axi4LiteDecoder(regions: Seq[Region], mutant: Option[String] = None) exten
   // (`b_due`, `w_sel`). A write to an address in no region (`aw_none`, `w_lost`, `w_none`) has
   // its AW and W taken at once, reaches no slave, and is answered here with `unmapped_resp`
   // (AMBA AXI4-Lite spec §A3.3.1 and §A3.4.4; handout §T5.3).
-  ?
+  io.master.aw.ready := aw_open && (aw_none || Mux1H(aw_hit, io.slaves.map(_.aw.ready))) // unmapped: taken at once
+  io.master.w.ready := w_open && w_known && (w_lost || Mux1H(w_hit, io.slaves.map(_.w.ready))) // no slave: taken
+  io.master.b.valid := b_due && (w_none || Mux1H(w_sel, io.slaves.map(_.b.valid)))             // B once AW and W done
+  io.master.b.bits  := Mux1H(w_sel, io.slaves.map(_.b.bits))                                   // B of that slave
+  when(w_none)(io.master.b.bits.resp := unmapped_resp) // write to no slave: DECERR (OKAY for the mutant)
 }
 
 /** Two masters to one slave, with a fixed priority: `io.high` before `io.low` (the crossbar
