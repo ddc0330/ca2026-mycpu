@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26150914",
+ "email": "wangalan1234@gmail.com",
+ "head": "8f877ef9857f3f4e4c67041c4aabc8ad4de135ed",
+ "base": "6c97746a1206802db775155cc09860cd2836432e",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "5615f0d4145c3c4a3d2e2240aa85f9973bf965275055b29546cc02c369a1a664",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 208,
+   "exercise": "5.7",
+   "quote": "    pixel_lane := h(4, 2)                                  // (h/4) % 8: the pixel's place in the word",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "h(4,2) is (h/4) % 8. Bits 1..0 of h are dropped because each framebuffer pixel covers 4 screen columns (the x4 scaling). Bits 4..2 pick which of the 8 pixels in the word is shown. Bits 5 and up are already used by fb_word as h >> 5, so this slice exactly fills in the rest. The slice is 3 bits wide, which matches the width of pixel_lane (log2Ceil(PixelsPerWord)).\n\nIf it were h(2,0), the lane would change on every screen column, so each framebuffer pixel would be only 1 column wide instead of 4, and a line would show the wrong pixels. If it were h(5,3), each block would be 8 columns wide and would not match the word that fb_word picked."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 93,
+   "exercise": "5.3",
+   "quote": "    io.master.r.bits.resp := unmapped_resp",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "It uses unmapped_resp rather than a hard-coded DECERR, because the \"no-decerr\" mutant swaps unmapped_resp to OKAY. A hard-coded constant would make that negative test meaningless. The condition is r_none, the slave choice remembered for the outstanding read. ar_none would be wrong, because it describes the AR on offer in this cycle, not the read that R is answering. The line also has to come after the Mux1H assignment to io.master.r.bits, because the last connect wins. Placed before it, the line would be overwritten, and with an all-zero r_sel an unmapped read would come back as resp 0, which is OKAY instead of DECERR."
+  }
+ ],
+ "answered_at": "2026-12-19T13:28:55+0800"
+}
