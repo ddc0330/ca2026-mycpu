@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26150914",
+ "email": "wangalan1234@gmail.com",
+ "head": "6c97746a1206802db775155cc09860cd2836432e",
+ "base": "b6d4759873b55a052d47f3127bcc9a63586bc410",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "363043bd4941f64640cd2474f75971ff37b475775d7b5f4f0d6c05a5fd92a124",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+   "line": 94,
+   "exercise": "4.8",
+   "quote": "  }.elsewhen(resp.valid && dropping =/= 0.U) {",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "A redirect with 2 requests in flight sets dropping=2. The next resp.valid (no flush) makes dropping 1, and keep stays 0, so the stale word is discarded. If this line never decrements, dropping never reaches 0 and keep stays low. The queue starves after the first taken branch, and any program run with a slow imem hangs and times out."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 391,
+   "exercise": "4.6",
+   "quote": "  mem_waiting    := mem.valid && !take_interrupt && !completes // MEM inst decided \"no interrupt\" and stays next cycle",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "It is set only when MEM holds an instruction that skipped the interrupt and will still be there next cycle: a load or store waiting for its response, or a WFI that waits. Without !completes, an access that finishes in one cycle would leave mem_waiting high for the next instruction in MEM. take_interrupt would then wrongly skip that instruction, and its record would get a stale mem_mip."
+  }
+ ],
+ "answered_at": "2026-12-19T11:42:35+0800"
+}
