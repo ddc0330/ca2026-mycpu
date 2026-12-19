@@ -110,7 +110,12 @@ class Axi4LiteMaster(holdsRequest: Boolean = false, mutant: Option[String] = Non
   // same cycle. The slave may take AW before W, W before AW, or both together. All `VALID`s are
   // low while `live` is low (AMBA AXI4-Lite spec §A3.2.1 and §A3.3.1; bootcamp 3.2_interlude
   // (Decoupled); handout §T5.1).
-  ?
+  io.axi.ar.valid := live && (start_read || ar_wait)     // high from read start until ARREADY; low in reset
+  io.axi.aw.valid := live && (start_write || aw_wait)    // high from write start until AWREADY; low in reset
+  io.axi.w.valid  := live && (start_write || w_wait)     // high from write start until WREADY; low in reset
+  ar_wait         := io.axi.ar.valid && !io.axi.ar.ready // AR not accepted yet: keep ARVALID
+  aw_wait         := io.axi.aw.valid && !io.axi.aw.ready // AW not accepted yet: keep AWVALID (independent of W)
+  w_wait          := io.axi.w.valid && !io.axi.w.ready   // W not accepted yet: keep WVALID (independent of AW)
   if (mutant.contains("drop-awvalid")) when(!start_write)(io.axi.aw.valid := false.B)
 
   io.axi.r.ready := true.B
@@ -121,10 +126,10 @@ class Axi4LiteMaster(holdsRequest: Boolean = false, mutant: Option[String] = Non
   // channel is valid (`answered`). `error` tells the core that the access failed, for every
   // response code that means failure, on the channel that belongs to the transaction (AMBA
   // AXI4-Lite spec §A3.4.4, "Read and write response structure"; handout §T5.1).
-  val resp = ?
+  val resp = Mux(is_write, io.axi.b.bits.resp, io.axi.r.bits.resp) // B for a write, R for a read
   io.core.resp.valid      := answered
   io.core.resp.bits.rdata := io.axi.r.bits.data
-  io.core.resp.bits.error := ?
+  io.core.resp.bits.error := resp =/= Axi4Lite.Resp.Okay.U // any response other than OKAY is a failure
 }
 
 /** The names that [[Axi4LiteMaster]] knows. */
