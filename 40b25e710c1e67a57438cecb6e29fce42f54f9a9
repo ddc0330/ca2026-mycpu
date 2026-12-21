@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26150914",
+ "email": "wangalan1234@gmail.com",
+ "head": "40b25e710c1e67a57438cecb6e29fce42f54f9a9",
+ "base": "8f877ef9857f3f4e4c67041c4aabc8ad4de135ed",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "edd612addfeaca16bcb6711dc0a2548fc6377b767082d12811b10479a318440b",
+ "questions": [
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 617,
+   "exercise": null,
+   "quote": "    li      a0, 0               # a0 = root",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "It zeroes a0, the root r. On entry a0 still holds x even after \"mv a1, a0\",\nand every block reads r (t = r + bit). Without it one call is 1 cycle\ncheaper (no stall either way, a0 is first read after jr t3), but r would\nstart at x and the result would be wrong."
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 40,
+   "exercise": null,
+   "quote": "    slli    a1, a1, 15",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "It moves rs1 (a1) to bits 19:15 of the word. \"or a0, a0, a1\" reads it four\ninstructions later, so it never stalls. Without it one call is 1 cycle\ncheaper, but rs1 would stay in bits 4:0, mixed into the opcode 0x23, and\nthe word would be wrong."
+  }
+ ],
+ "answered_at": "2026-12-22T03:35:54+0800"
+}
