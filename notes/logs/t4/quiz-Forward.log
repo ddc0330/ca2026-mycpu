@@ -1,0 +1,40 @@
+make: Entering directory '/home/ddc/ca2026-mycpu/4-pipeline'
+quiz on task 4 (model t4-forward)
+
+quiz-arith: quiz-check: quiz-arith: RV32I only, 6 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mulu           best         11464     12595   1.10  26827/17949/52381 cycles       4.5
+  qmul15         best         11171     12183   1.09  27980/17655/74252 cycles       4.5
+  udivmod        best         15291     20175   1.32  49209/24968/76661 cycles       4.5
+  isqrt          best         11559     14773   1.28  26363/15597/29375 cycles       4.5
+  smin           correct        475      1251   2.63  1727/1251/1251 cycles          2.3 *
+  clz5           best          1680      2772   1.65  4897/3599/50878 cycles         4.5
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-enc: quiz-check: quiz-enc: RV32I only, 5 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mk_i           correct       1918      2685   1.40  2877/2685/2685 cycles          4.2 *
+  mk_s           correct       2494      3261   1.31  3837/3261/3261 cycles          4.2 *
+  mk_b           correct       3646      4413   1.21  5181/4413/4605 cycles          4.2 *
+  mk_j           best          2494      3261   1.31  4605/3453/4029 cycles          8.3
+  mk_u           correct       1150      1917   1.67  2109/1917/1917 cycles          4.2 *
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-nn: quiz-check: quiz-nn: RV32I only, 6 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  rank           best          1534      2110   1.38  4606/2110/21502 cycles         4.2
+  slot           best          1342      1918   1.43  2302/1918/16894 cycles         4.2
+  state_copy     best         13726     14518   1.06  58750/15934/83902 cycles       4.2
+  mul16          best          5675      8049   1.42  26878/9275/52440 cycles        4.2
+  net            best        232192    291012   1.25  707904/339075/643349 cycles    4.2
+  dfs            best         48797     67153   1.38  112179/71118/79816 cycles      4.2
+
+quiz-sine: quiz-check: quiz-sine: RV32I only, 4 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  f32_to_bf16    best          1533      2108   1.38  2108/2108/3644 cycles          6.2
+  fold           best          2111      2687   1.27  3263/2687/2974 cycles          6.2
+  mulq15         best          4410      6606   1.50  18986/9187/28238 cycles        6.2
+  sinq           best           959      1535   1.60  118364/36594/180965 cycles     6.2
+
+quiz score on task 4: 100.0 / 100
+make: Leaving directory '/home/ddc/ca2026-mycpu/4-pipeline'

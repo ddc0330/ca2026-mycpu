@@ -1,0 +1,40 @@
+make: Entering directory '/home/ddc/ca2026-mycpu/5-soc'
+quiz on task 5 (model t5-forward)
+
+quiz-arith: quiz-check: quiz-arith: RV32I only, 6 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mulu           best         11464     15984   1.39  31588/20695/61608 cycles       4.5
+  qmul15         best         11171     15256   1.37  33312/20106/81799 cycles       4.5
+  udivmod        best         15291     23098   1.51  57812/28436/91442 cycles       4.5
+  isqrt          best         11559     16859   1.46  31300/17854/30142 cycles       4.5
+  smin           correct        475      1734   3.65  2110/1734/1734 cycles          2.3 *
+  clz5           best          1680      3533   2.10  5744/4347/60670 cycles         4.5
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-enc: quiz-check: quiz-enc: RV32I only, 5 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  mk_i           correct       1918      3069   1.60  3261/3069/3069 cycles          4.2 *
+  mk_s           correct       2494      3645   1.46  4221/3645/3645 cycles          4.2 *
+  mk_b           correct       3646      4797   1.32  5565/4797/4989 cycles          4.2 *
+  mk_j           best          2494      3645   1.46  4989/3837/4413 cycles          8.3
+  mk_u           correct       1150      2301   2.00  2493/2301/2301 cycles          4.2 *
+  * the compiled C already reaches the reference here: correctness alone, half a share
+
+quiz-nn: quiz-check: quiz-nn: RV32I only, 6 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  rank           best          1534      2494   1.63  6142/2494/25918 cycles         4.2
+  slot           best          1342      2302   1.72  2686/2302/20542 cycles         4.2
+  state_copy     best         13726     26014   1.90  79678/28990/110206 cycles      4.2
+  mul16          best          5675      9332   1.64  29566/10748/61689 cycles       4.2
+  net            best        232192    326722   1.41  785088/389582/751794 cycles    4.2
+  dfs            best         48797     85125   1.74  161938/97788/106486 cycles     4.2
+
+quiz-sine: quiz-check: quiz-sine: RV32I only, 4 routines defined
+  routine        result        insn    cycles    CPI  target (base/best/compiled)  points
+  f32_to_bf16    best          1533      2491   1.62  2491/2491/4117 cycles          6.2
+  fold           best          2111      3454   1.64  4319/3454/3838 cycles          6.2
+  mulq15         best          4410      7799   1.77  22180/10680/31683 cycles       6.2
+  sinq           best           959      2111   2.20  139793/40741/201612 cycles     6.2
+
+quiz score on task 5: 100.0 / 100
+make: Leaving directory '/home/ddc/ca2026-mycpu/5-soc'

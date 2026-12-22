@@ -1,0 +1,3 @@
+PASS uart (console on the UART): 62 bytes echoed in order, cycles=16788 instret=11719
+PASS uart (console on PUTC): 62 bytes echoed in order, cycles=12063 instret=8440
+check-model (uart): PASS

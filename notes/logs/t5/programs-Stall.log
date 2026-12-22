@@ -1,0 +1,31 @@
+make: Entering directory '/home/ddc/ca2026-mycpu/5-soc'
+  TOPGEN   soc/runMain mycpu.soc.Emit /home/ddc/ca2026-mycpu/build/t5-stall/gen uartDivider=16 variant=Stall divLatency=34 tickDivisor=1 syncRead=1 ramWait=0 bootRom=/home/ddc/ca2026-mycpu/build/sw/boot/boot.bin
+  VERILATE /home/ddc/ca2026-mycpu/build/t5-stall/Vsim
+  CXXWARN  main.cpp elf.cpp obs.cpp uart.cpp vga.cpp phone.cpp
+PASS add (exit 0, 1 lines, cycles=1697 instret=580)
+PASS lw (exit 0, 1 lines, cycles=1056 instret=365)
+PASS beq (exit 0, 1 lines, cycles=609 instret=221)
+PASS fibonacci (exit 0, 6 lines, cycles=4428411 instret=2552650)
+PASS quicksort (exit 0, 2 lines, cycles=53684 instret=25616)
+PASS sb (exit 0, 11 lines, cycles=27203 instret=10047)
+PASS strings (exit 0, 9 lines, cycles=25057 instret=8580)
+PASS muldiv (exit 0, 31 lines, cycles=291468 instret=92364)
+PASS jit (exit 42, 1 lines, cycles=1984 instret=802)
+PASS qrcode (exit 0, 132 lines, cycles=7683531 instret=3217229)
+PASS dhrystone (exit 0, 17 lines, cycles=661666 instret=273354)
+PASS duremark (exit 0, 7 lines, cycles=2116190 instret=941358)
+PASS ecall (exit 0, 8 lines, cycles=11188 instret=4752)
+PASS irqtrap (exit 0, 4 lines, cycles=68923 instret=31557)
+PASS irqdiv (exit 0, 4 lines, cycles=180947 instret=37557)
+PASS hazards (exit 0, 1 lines, cycles=1107 instret=511)
+PASS twoprod (exit 0, 1 lines, cycles=2197 instret=913)
+PASS perf (exit 0, 4 lines, cycles=36291 instret=13051)
+PASS gcdcount (exit 0, 2 lines, cycles=27827 instret=10512)
+PASS csrloop (exit 0, 1 lines, cycles=4570 instret=1786)
+PASS putcloop (exit 0, 2 lines, cycles=7225 instret=2666)
+PASS quiz-arith (exit 0, 7 lines, cycles=7688165 instret=3313573)
+PASS quiz-sine (exit 0, 5 lines, cycles=10079813 instret=4276559)
+PASS quiz-nn (exit 0, 7 lines, cycles=8649431 instret=3746645)
+PASS quiz-enc (exit 0, 11 lines, cycles=9850349 instret=4403238)
+check-model (expected): PASS (25 programs, T5, rv32im_zicsr)
+make: Leaving directory '/home/ddc/ca2026-mycpu/5-soc'

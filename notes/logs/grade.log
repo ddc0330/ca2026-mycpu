@@ -1,0 +1,35 @@
+Student: N26150914
+== deps
+   pass
+== history
+   pass
+== hygiene
+   pass
+== task1
+   pass
+== task2
+   pass
+== task3
+   pass
+== task4
+   pass
+== task5
+   pass
+== quiz
+   pass
+
+Student: N26150914
+
+| Check | Points | Result | Seconds |
+|---|---|---|---|
+| deps | 5/5 | pass | 4 |
+| history | 5/5 | pass | 22 |
+| hygiene | 5/5 | pass | 0 |
+| task1 | 12/12 | pass | 223 |
+| task2 | 12/12 | pass | 318 |
+| task3 | 12/12 | pass | 354 |
+| task4 | 12/12 | pass | 815 |
+| task5 | 12/12 | pass | 710 |
+| quiz | 25/25 | pass | 4 |
+
+Score: 100/100

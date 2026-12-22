@@ -1,0 +1,124 @@
+make: Entering directory '/home/ddc/ca2026-mycpu/1-single-cycle'
+cd /home/ddc/ca2026-mycpu && sbt -batch -Dmycpu.build=/home/ddc/ca2026-mycpu/build   \
+    singleCycle/test
+[info] welcome to sbt 1.13.1 (Ubuntu Java 17.0.21.1)
+[info] loading settings for project ca2026-mycpu-build from plugins.sbt...
+[info] loading project definition from /home/ddc/ca2026-mycpu/project
+[info] loading settings for project root from build.sbt...
+[info] set current project to ca2026-mycpu (in build file:/home/ddc/ca2026-mycpu/)
+[info] ObsSpec:
+[info] The probes of T1
+[info] CoSimSpec:
+[info] T1UartSpec:
+[info] T1ExecuteSpec:
+[info] The T1 system
+[info] The T1 core
+[info] Execute
+[info] MutantSpec:
+[info] The sra mutant
+[info] - should compute every register-register and register-immediate result as the ISA model does
+[info] - should show add, lw and beq as the datapath has them
+[info] - should hold a store to TXDATA while the FIFO is full, and send every byte once
+[info] T1RamSpec:
+[info] The 4 MiB RAM
+[info] - should compute lui, auipc and the address of loads and stores
+[info] - should show stores of every size
+[info] - should write exactly the strobed bytes, for all 16 strobe patterns, across the memory
+[info] - should take each branch exactly when its condition holds, to pc + offset
+[info] - should run fibonacci and quicksort in assembly as the golden model does, at one cycle each
+[info] - should show a UART write, from the store to the line
+[info] A T1 top without probes
+[info] - should keep every other word when one is written (no aliasing at 4 MiB)
+[info] - should always take jal and jalr, and clear bit 0 of a jalr target
+[info] - should have no probe port
+[info] T1MemoryAccessSpec:
+[info] MemoryAccess
+[info] - should answer an address outside its 4 MiB with an error and write nothing
+[info] - should fail the rv32ui tests of sra and srai, and no test without an arithmetic shift
+[info]   + the mutant fails lui, sra, srai
+[info] The mutants with a test
+[info] - should be all of CPU.mutants
+[info] - should be the bugs that `make MUTANT=<name>` can inject
+[info] The unsigned-cmp mutant
+[info] T1CpuSpec:
+[info] The T1 core
+[info] - should report a misaligned target only for a transfer that happens, and then not redirect
+[info] The sra mutant
+[info] - should send a store with the strobes and data lanes of its size and offset
+[info] - should request an aligned load or store on the data port, in the cycle it retires
+[info] - should shift in zeros where sra shifts in the sign, and change nothing else
+[info] RiscvTestsSpec:
+[info] The T1 core
+[info] - should send a load as a read, and extend the bytes it reads
+[info] - should put no request on the data port for an instruction that halts before its access
+[info] - should refuse a misaligned access without sending a request
+[info] - should request nothing and retire nothing while reset is held, with a store at the reset vector
+[info] - should send nothing while disabled, wait for the answer, and report an error as a fault
+[info] WriteBack
+[info] - should fail bge, blt, slt, slti, by the verdict and by co-simulation
+[info]   + the mutant fails bge, blt, slt, slti
+[info] The lui-bit31 mutant
+[info] - should hold a request that is not answered, with the PC, and retire it once
+[info] DecodeMapSpec:
+[info] DataBus
+[info] - should select the value by source and write only when a register changes
+[info] FenceISpec:
+[info] The T1 core
+[info] - should route a request to the one device whose window holds the address
+[info] - should run an instruction it stored, after fence.i
+[info] - should pass every rv32ui test of the bootcamp
+[info]   + rv32ui: 40 of 40 passed
+[info] T1DecodeSpec:
+[info] InstructionDecode
+[info] - should answer an unmapped address at once with an error, and show the request to no device
+[info] - should fail lui, by the verdict and by co-simulation
+[info]   + the mutant fails add, addi, and, andi, auipc, bgeu, bltu, ld_st, lh, lui, lw, or, ori, sb, sh, sll, slli, slt, slti, sltiu, sltu, sra, srai, srl, srli, st_ld, sub, sw, xor, xori
+[info] The load-unsigned mutant
+[info] - should accept fence.i with any value in its unused fields
+[info] - should pass on a device that makes the core wait, and a device's own error
+[info] The T1 system
+[info] - should give every RV32I instruction its flags, register fields and write-back source
+[info] - should run code that rewrites itself in a loop
+[info] T1FetchSpec:
+[info] InstructionFetch
+[info] - should reach the RAM, the UART and SimCtrl by address, as the golden model does
+[info] - should pass on the immediate and the ALU controls of the bootcamp decoder
+[info] - should start at the reset PC and request the word there as a read
+[info] - should decode fence.i as a legal instruction that does nothing, whatever its other fields hold
+[info] - should halt with BadAddress on a load or store between the regions, changing nothing
+[info] HaltSpec:
+[info] The T1 core
+[info] - should fail lb, lh, by the verdict and by co-simulation
+[info]   + the mutant fails lb, ld_st, lh, sb, sh, st_ld
+[info] The store-word mutant
+[info] - should move to pc + 4 on a commit, and stay where it is without one
+[info] - should report words that are no RV32I_Zifencei instruction as not legal, with no flag set
+[info] - should halt on ecall with cause Ecall
+[info] - should follow a redirect only when the instruction commits
+[info] - should halt on ebreak with cause Ebreak
+[info] - should report a fetch fault with the word 0, and pass on whether the memory answered
+[info] - should halt on a word that is no instruction with cause Illegal
+[info] - should start from another reset PC when given one
+[info] - should refuse a reset PC that is not the address of an instruction
+[info] - should fail sb, sh, by the verdict and by co-simulation
+[info]   + the mutant fails ld_st, sb, sh, st_ld
+[info] The reference core
+[info] - should halt on a misaligned load or store with cause Misaligned, before it touches memory
+[info] - should pass the tests that execute an arithmetic right shift
+[info] - should halt on a jump or taken branch to a misaligned target with cause Misaligned, without linking
+[info] - should halt with cause BadAddress on a fetch, load or store that no memory or device answers
+[info] - should do nothing while reset is held, whatever the memory holds at the reset vector
+[info] - should run the C programs quicksort, sb and strings as the golden model does, and fibonacci's first part
+[info]   + quicksort: 31237 instructions
+[info]   + sb: 22097 instructions
+[info]   + strings: 33624 instructions
+[info]   + fibonacci: the first 50000 instructions
+[info] - should run the random programs of VER-05: 500 programs, as the golden model does
+[info]   + seeds 0 to 499
+[info] Run completed in 3 minutes, 30 seconds.
+[info] Total number of tests run: 60
+[info] Suites: completed 14, aborted 0
+[info] Tests: succeeded 60, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 211 s (0:03:31.0), completed Dec 22, 2026, 9:17:28 PM
+make: Leaving directory '/home/ddc/ca2026-mycpu/1-single-cycle'

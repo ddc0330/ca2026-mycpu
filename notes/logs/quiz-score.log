@@ -1,0 +1,9 @@
+make: Entering directory '/home/ddc/ca2026-mycpu'
+t4-stall          100.0   best 18, correct 3
+t4-forward        100.0   best 16, correct 5
+t4-earlybranch    100.0   best 16, correct 5
+t5-stall          100.0   best 18, correct 3
+t5-forward        100.0   best 16, correct 5
+t5-earlybranch    100.0   best 16, correct 5
+quiz on the reference pipelines: 100.0 / 100 (the lowest of 6 models)
+make: Leaving directory '/home/ddc/ca2026-mycpu'
