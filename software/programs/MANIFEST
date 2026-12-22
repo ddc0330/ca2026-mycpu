@@ -37,6 +37,7 @@ hazards    user     T4
 twoprod    user     T4
 perf       privileged T3
 gcdcount   privileged T3
+csrloop    privileged T4
 vgatest    vga      T5
 nyancat    vga      T5
 qrcode-vga vga      T5
