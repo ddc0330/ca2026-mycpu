@@ -38,6 +38,7 @@ twoprod    user     T4
 perf       privileged T3
 gcdcount   privileged T3
 csrloop    privileged T4
+putcloop   privileged T5
 vgatest    vga      T5
 nyancat    vga      T5
 qrcode-vga vga      T5
