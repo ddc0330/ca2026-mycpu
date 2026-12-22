@@ -1,0 +1,57 @@
+{
+ "schema": 2,
+ "student": "N26150914",
+ "email": "wangalan1234@gmail.com",
+ "head": "3bb93adc63d08d325365104264ad15e9a73fa971",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "b06f3a3b664552ff4c2967dc345dcf4af72ebb448dab896b0f79e70d31ce4ea2",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 117,
+   "exercise": "5.1",
+   "quote": "  aw_wait         := io.axi.aw.valid && !io.axi.aw.ready // AW not accepted yet: keep AWVALID (independent of W)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Input: a write starts while the slave takes W first, so io.axi.aw.valid = 1 and io.axi.aw.ready = 0. This line sets aw_wait = 1, which keeps AWVALID high until AWREADY comes. If the line is wrong, AWVALID falls early, just like the drop-awvalid mutant. In the master's spec with a delayed AWREADY, Axi4LiteChecker then fires \"AWVALID fell before AWREADY\", and without a checker no B arrives and the store hangs."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 267,
+   "exercise": "3.1",
+   "quote": "      CsrOp.Rc -> (rdata & ~operand) // csrrc[i]: clear the bits that are 1 in the operand",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "CSRRC clears the bits that are 1 in operand and keeps the rest, which is exactly rdata & ~operand. Using rdata ^ operand would set bits that were 0, and rdata & operand would keep the wrong bits. ~operand flips all 32 bits because operand is already the full XLEN width; a narrower operand (e.g. the 5-bit zimm of csrrci not zero-extended) would make ~ clear the upper bits too."
+  }
+ ],
+ "answered_at": "2026-12-22T21:03:20+0800"
+}
